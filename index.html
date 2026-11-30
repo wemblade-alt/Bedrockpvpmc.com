@@ -1,0 +1,1703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d12">
+
+<meta name="author" content="KoziFr">
+<meta name="copyright" content="Copyright © 2026-2027 KoziFr. All rights reserved.">
+<meta name="description" content="BedrockPvPMc - Competitive Minecraft Bedrock PvP. Official website.">
+
+<title>BedrockPvPMc | Official Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080d12;
+    --panel: #101a23;
+    --green: #b8f35a;
+    --cyan: #67e8f9;
+    --text: #f3f8fa;
+    --muted: #8999a4;
+    --border: rgba(255,255,255,.09);
+    --display: 'Barlow Condensed', sans-serif;
+    --body: 'DM Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+}
+
+button, a {
+    font-family: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1150px, calc(100% - 40px));
+    margin: auto;
+}
+
+.top-line {
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--cyan), transparent);
+}
+
+/* COUNTDOWN */
+
+#launchGate {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 35px 20px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(184,243,90,.12), transparent 45%),
+        radial-gradient(ellipse at 80% 80%, rgba(103,232,249,.08), transparent 40%),
+        #080d12;
+}
+
+#launchGate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.countdown-content {
+    width: min(900px, 100%);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-mark {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    background: linear-gradient(135deg, var(--green), #62b83b);
+    color: #10200b;
+    font-size: 32px;
+    font-weight: 900;
+    clip-path: polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);
+}
+
+.countdown-brand {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--green);
+    text-transform: uppercase;
+}
+
+.launch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border: 1px solid rgba(184,243,90,.25);
+    border-radius: 30px;
+    background: rgba(184,243,90,.07);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+.launch-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 13px var(--green);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .35; }
+}
+
+.countdown-content h1 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(58px, 10vw, 112px);
+    line-height: .9;
+    margin: 25px 0 18px;
+    font-weight: 900;
+}
+
+.countdown-content h1 span {
+    color: var(--green);
+    text-shadow: 0 0 35px rgba(184,243,90,.18);
+}
+
+.countdown-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin: 48px auto 28px;
+    max-width: 760px;
+}
+
+.timer-box {
+    padding: 25px 8px;
+    border: 1px solid rgba(184,243,90,.19);
+    background: linear-gradient(145deg, rgba(21,34,43,.97), rgba(10,16,22,.98));
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.timer-number {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.launch-date {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.owner-credit {
+    margin-top: 38px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.owner-credit p {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.owner-credit h2 {
+    color: var(--green);
+    font-family: var(--display);
+    font-size: 35px;
+    margin-top: 5px;
+}
+
+.launch-copyright {
+    color: #596671;
+    font-size: 10px;
+    margin-top: 24px;
+    line-height: 1.8;
+}
+
+/* MAIN WEBSITE */
+
+#mainWebsite[hidden] {
+    display: none !important;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,18,.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #a1afb8;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 14px 20px;
+    background: var(--green);
+    color: #10180c;
+    font-weight: 900;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .2s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(184,243,90,.18);
+}
+
+.btn-outline {
+    color: white;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    border: 1px solid var(--border);
+    background: transparent;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 80% 40%, rgba(103,232,249,.09), transparent 35%),
+        radial-gradient(ellipse at 20% 80%, rgba(184,243,90,.09), transparent 38%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 80px 0;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: var(--display);
+    font-size: clamp(65px, 9vw, 112px);
+    font-weight: 900;
+    line-height: .85;
+    text-transform: uppercase;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 480px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.arena {
+    height: 370px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.arena-ring {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(103,232,249,.2);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+    box-shadow: 0 0 50px rgba(103,232,249,.06);
+}
+
+.arena-ring.two {
+    width: 420px;
+    height: 420px;
+    border-color: rgba(184,243,90,.14);
+    transform: rotateX(65deg) rotateZ(35deg);
+}
+
+.cube {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(145deg,#b8f35a,#467d32);
+    border: 2px solid rgba(255,255,255,.2);
+    box-shadow: 25px 25px 0 #243d2b, 50px 50px 80px rgba(0,0,0,.5);
+    transform: rotate(45deg);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: rotate(55deg) translateY(-15px); }
+}
+
+/* SERVER IP */
+
+.server-strip {
+    position: relative;
+    z-index: 3;
+    margin-top: -25px;
+}
+
+.server-card {
+    border: 1px solid rgba(184,243,90,.24);
+    background: linear-gradient(100deg,rgba(184,243,90,.1),var(--panel));
+    border-radius: 12px;
+    padding: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.server-card h2 {
+    font-family: var(--display);
+    font-size: 30px;
+    text-transform: uppercase;
+}
+
+.server-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 7px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.ip-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ip-address {
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 900;
+    font-family: monospace;
+}
+
+/* SECTIONS */
+
+section.content-section {
+    padding: 95px 0;
+}
+
+.section-head {
+    margin-bottom: 37px;
+}
+
+.section-head .eyebrow {
+    color: var(--cyan);
+}
+
+.section-head h2 {
+    font-family: var(--display);
+    font-size: clamp(42px,6vw,65px);
+    text-transform: uppercase;
+    margin-top: 12px;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 570px;
+    margin-top: 10px;
+}
+
+/* MODES */
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.mode-card {
+    border: 1px solid var(--border);
+    padding: 28px;
+    min-height: 210px;
+    border-radius: 10px;
+    background: linear-gradient(145deg,#15222c,#0b1117);
+    transition: .25s;
+}
+
+.mode-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184,243,90,.4);
+}
+
+.mode-icon {
+    color: var(--green);
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+.mode-card h3 {
+    font-family: var(--display);
+    font-size: 27px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.mode-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* STORE */
+
+.store-section {
+    background: linear-gradient(180deg,rgba(184,243,90,.035),transparent);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.store-notice {
+    padding: 20px;
+    border: 1px solid rgba(184,243,90,.2);
+    border-radius: 9px;
+    margin-bottom: 28px;
+    background: rgba(184,243,90,.06);
+    text-align: center;
+}
+
+.store-notice strong {
+    color: var(--green);
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.store-notice p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.store-card {
+    background: linear-gradient(145deg,#14212a,#0b1117);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px;
+    min-height: 205px;
+    transition: .25s;
+}
+
+.store-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(184,243,90,.35);
+}
+
+.store-icon {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.store-card h3 {
+    font-family: var(--display);
+    font-size: 27px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.store-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(184,243,90,.09);
+    border: 1px solid rgba(184,243,90,.22);
+    border-radius: 4px;
+    padding: 7px 10px;
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* HOW TO JOIN */
+
+.join-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.join-box {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.join-box h3 {
+    font-family: var(--display);
+    font-size: 32px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.join-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.join-step strong {
+    color: var(--green);
+}
+
+.join-step p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* FAQ */
+
+.faq-list {
+    max-width: 800px;
+    display: grid;
+    gap: 12px;
+}
+
+details {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 19px;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+details p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    padding-top: 15px;
+}
+
+/* FINAL CTA + FOOTER */
+
+.final-cta {
+    text-align: center;
+    background: radial-gradient(ellipse at center,rgba(184,243,90,.09),transparent 65%);
+    padding: 90px 20px;
+}
+
+.final-cta h2 {
+    font-family: var(--display);
+    font-size: clamp(48px,8vw,85px);
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+.final-cta h2 span {
+    color: var(--green);
+}
+
+.final-cta p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 2;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-title {
+    color: white;
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.footer-title span {
+    color: var(--green);
+}
+
+.copyright-notice {
+    max-width: 650px;
+}
+
+.toast {
+    position: fixed;
+    z-index: 200;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #18271b;
+    color: var(--green);
+    padding: 14px 20px;
+    border: 1px solid rgba(184,243,90,.3);
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #0b1219;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arena {
+        height: 260px;
+    }
+
+    .cube {
+        width: 100px;
+        height: 100px;
+    }
+
+    .mode-grid,
+    .store-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .join-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:520px) {
+    .timer {
+        gap: 7px;
+    }
+
+    .timer-box {
+        padding: 17px 3px;
+    }
+
+    .timer-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .timer-number {
+        font-size: 37px;
+    }
+
+    .mode-grid,
+    .store-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .server-card {
+        padding: 20px;
+    }
+
+    .ip-address {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<!-- ===================================== -->
+<!-- PUBLIC COUNTDOWN / PRE-LAUNCH PAGE    -->
+<!-- ===================================== -->
+
+<div id="launchGate">
+
+    <div class="countdown-content">
+
+        <div class="logo-mark">B</div>
+
+        <div class="countdown-brand">
+            BEDROCKPVP MC
+        </div>
+
+        <div class="launch-badge">
+            <span class="launch-dot"></span>
+            OFFICIAL SERVER LAUNCH
+        </div>
+
+        <h1>
+            SOMETHING<br>
+            <span>BIG IS COMING.</span>
+        </h1>
+
+        <p class="countdown-description">
+            A new competitive experience is coming to Minecraft Bedrock.
+            Prepare yourself, sharpen your skills, and get ready to fight.
+            The next generation of Bedrock PvP is almost here.
+        </p>
+
+        <div class="timer">
+
+            <div class="timer-box">
+                <span class="timer-number" id="days">000</span>
+                <span class="timer-label">DAYS</span>
+            </div>
+
+            <div class="timer-box">
+                <span class="timer-number" id="hours">00</span>
+                <span class="timer-label">HOURS</span>
+            </div>
+
+            <div class="timer-box">
+                <span class="timer-number" id="minutes">00</span>
+                <span class="timer-label">MINUTES</span>
+            </div>
+
+            <div class="timer-box">
+                <span class="timer-number" id="seconds">00</span>
+                <span class="timer-label">SECONDS</span>
+            </div>
+
+        </div>
+
+        <div class="launch-date">
+            OFFICIAL LAUNCH: FEBRUARY 28, 2027
+        </div>
+
+        <div class="owner-credit">
+            <p>SERVER OWNED BY</p>
+            <h2>KoziFr</h2>
+        </div>
+
+        <div class="launch-copyright">
+            Copyright © 2026-2027 KoziFr.
+            All rights reserved.<br>
+            BedrockPvPMc is an independent Minecraft community project.
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ===================================== -->
+<!-- FULL WEBSITE - UNLOCKED ON LAUNCH     -->
+<!-- ===================================== -->
+
+<div id="mainWebsite" hidden>
+
+<header>
+    <div class="container">
+        <nav>
+
+            <a href="#home" class="brand">
+                BEDROCK<span>PVP</span>MC
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#modes">Game Modes</a>
+                <a href="#store">Store</a>
+                <a href="#join">How To Join</a>
+                <a href="#faq">FAQ</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                ☰
+            </button>
+
+        </nav>
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container">
+
+        <div class="hero-grid">
+
+            <div>
+
+                <div class="eyebrow">
+                    THE BEDROCK PVP EXPERIENCE
+                </div>
+
+                <h1>
+                    BUILT<br>
+                    FOR THE<br>
+                    <span>FIGHT.</span>
+                </h1>
+
+                <p>
+                    Welcome to BedrockPvPMc.
+                    Enter a competitive Minecraft Bedrock PvP environment,
+                    challenge other players, improve your mechanics,
+                    and build your reputation.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#join" class="btn">
+                        CONNECT NOW
+                    </a>
+
+                    <a href="#modes" class="btn btn-outline">
+                        EXPLORE MODES
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="arena">
+                <div class="arena-ring"></div>
+                <div class="arena-ring two"></div>
+                <div class="cube"></div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- IP STRIP -->
+
+<div class="container server-strip">
+
+    <div class="server-card">
+
+        <div>
+            <p>YOUR NEXT DESTINATION</p>
+            <h2>JOIN BEDROCKPVPMC</h2>
+        </div>
+
+        <div class="ip-actions">
+            <span class="ip-address">bedrockpvpmc.com</span>
+
+            <button class="btn" data-copy="ip">
+                COPY IP
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- GAME MODES -->
+
+<section class="content-section" id="modes">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="eyebrow">CHOOSE YOUR BATTLE</div>
+            <h2>GAME MODES</h2>
+            <p>
+                Explore different ways to compete.
+                More information and game modes will be revealed
+                as the server develops.
+            </p>
+        </div>
+
+        <div class="mode-grid">
+
+            <div class="mode-card">
+                <div class="mode-icon">⚔</div>
+                <h3>Kit PvP</h3>
+                <p>
+                    Choose your equipment and take on other players
+                    in competitive combat.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🏆</div>
+                <h3>Ranked</h3>
+                <p>
+                    Test your skills and compete for recognition
+                    on the server.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">⚡</div>
+                <h3>Practice</h3>
+                <p>
+                    Improve your aim, movement, combos,
+                    and overall PvP mechanics.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🥊</div>
+                <h3>Duels</h3>
+                <p>
+                    Challenge another player and prove
+                    your skills in one-on-one combat.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🛡</div>
+                <h3>Events</h3>
+                <p>
+                    Participate in special competitions
+                    and community events.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🔥</div>
+                <h3>More Coming</h3>
+                <p>
+                    Additional competitive experiences
+                    are planned for the future.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- STORE -->
+
+<section class="content-section store-section" id="store">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="eyebrow">BEDROCKPVPMC STORE</div>
+            <h2>THE STORE</h2>
+            <p>
+                Customize your experience.
+                Explore future ranks, exclusive cosmetics,
+                visual effects, and more.
+            </p>
+        </div>
+
+        <div class="store-notice">
+            <strong>THE STORE IS CURRENTLY UNDER DEVELOPMENT</strong>
+
+            <p>
+                We are preparing the store for launch.
+                All categories are currently unavailable.
+                Check back for future announcements!
+            </p>
+        </div>
+
+        <div class="store-grid">
+
+            <div class="store-card">
+                <div class="store-icon">👑</div>
+                <h3>Server Ranks</h3>
+                <p>
+                    Exclusive server ranks, special permissions,
+                    and unique rank identities.
+                </p>
+                <span class="status">COMING SOON</span>
+            </div>
+
+            <div class="store-card">
+                <div class="store-icon">✨</div>
+                <h3>Cosmetics</h3>
+                <p>
+                    Personalize your character with
+                    exclusive cosmetic upgrades.
+                </p>
+                <span class="status">COMING SOON</span>
+            </div>
+
+            <div class="store-card">
+                <div class="store-icon">💥</div>
+                <h3>Kill Effects</h3>
+                <p>
+                    Custom visual effects for your
+                    future PvP eliminations.
+                </p>
+                <span class="status">COMING SOON</span>
+            </div>
+
+            <div class="store-card">
+                <div class="store-icon">🌌</div>
+                <h3>Trails & Particles</h3>
+                <p>
+                    Unique particles and visual trails
+                    to customize your presence.
+                </p>
+                <span class="status">COMING SOON</span>
+            </div>
+
+            <div class="store-card">
+                <div class="store-icon">🎭</div>
+                <h3>Emotes & Poses</h3>
+                <p>
+                    Express yourself with custom
+                    emotes and character animations.
+                </p>
+                <span class="status">COMING SOON</span>
+            </div>
+
+            <div class="store-card">
+                <div class="store-icon">🎁</div>
+                <h3>Bundles & Extras</h3>
+                <p>
+                    Special collections and additional
+                    server cosmetics.
+                </p>
+                <span class="status">COMING SOON</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="content-section">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="eyebrow">WHY BEDROCKPVPMC</div>
+            <h2>MADE FOR COMPETITION</h2>
+        </div>
+
+        <div class="mode-grid">
+
+            <div class="mode-card">
+                <div class="mode-icon">⚔</div>
+                <h3>Competitive PvP</h3>
+                <p>
+                    A community built around improving
+                    and competing in Bedrock PvP.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🌐</div>
+                <h3>Community</h3>
+                <p>
+                    Meet other players, find opponents,
+                    and become part of the community.
+                </p>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🚀</div>
+                <h3>Future Updates</h3>
+                <p>
+                    New features and improvements
+                    are planned as development continues.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW TO JOIN -->
+
+<section class="content-section" id="join">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="eyebrow">READY TO CONNECT?</div>
+            <h2>HOW TO JOIN</h2>
+            <p>
+                Follow the instructions below to add the server
+                to your Minecraft Bedrock server list.
+            </p>
+        </div>
+
+        <div class="join-grid">
+
+            <div class="join-box">
+                <h3>CONNECT IN 3 STEPS</h3>
+
+                <div class="join-step">
+                    <strong>01</strong>
+                    <p>
+                        Open Minecraft Bedrock Edition
+                        on your supported device.
+                    </p>
+                </div>
+
+                <div class="join-step">
+                    <strong>02</strong>
+                    <p>
+                        Open the Servers tab and select
+                        Add Server.
+                    </p>
+                </div>
+
+                <div class="join-step">
+                    <strong>03</strong>
+                    <p>
+                        Enter the server address and port,
+                        then save your server.
+                    </p>
+                </div>
+            </div>
+
+            <div class="join-box">
+                <h3>SERVER INFORMATION</h3>
+
+                <div class="join-step">
+                    <p>Server Name</p>
+                    <strong>BedrockPvPMc</strong>
+                </div>
+
+                <div class="join-step">
+                    <p>Server IP</p>
+                    <strong>bedrockpvpmc.com</strong>
+                </div>
+
+                <div class="join-step">
+                    <p>Default Bedrock Port</p>
+                    <strong>19132</strong>
+                </div>
+
+                <p style="color:var(--muted);font-size:10px;margin-top:18px;line-height:1.8;">
+                    Verify the port with your server hosting provider
+                    before publishing these connection details.
+                </p>
+
+                <button class="btn" style="margin-top:18px;" data-copy="ip">
+                    COPY SERVER IP
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FAQ -->
+
+<section class="content-section" id="faq">
+    <div class="container">
+
+        <div class="section-head">
+            <div class="eyebrow">NEED HELP?</div>
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+                <summary>What is BedrockPvPMc?</summary>
+                <p>
+                    BedrockPvPMc is a Minecraft Bedrock PvP server
+                    project focused on competitive gameplay.
+                </p>
+            </details>
+
+            <details>
+                <summary>When does the server launch?</summary>
+                <p>
+                    The planned public website and server launch date
+                    is February 28, 2027.
+                </p>
+            </details>
+
+            <details>
+                <summary>Is the store available?</summary>
+                <p>
+                    The store is currently under development.
+                    All categories are marked Coming Soon.
+                </p>
+            </details>
+
+            <details>
+                <summary>What Minecraft edition is supported?</summary>
+                <p>
+                    BedrockPvPMc is being developed for
+                    Minecraft Bedrock Edition.
+                </p>
+            </details>
+
+            <details>
+                <summary>Who owns BedrockPvPMc?</summary>
+                <p>
+                    The server is owned by KoziFr.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+    <div class="container">
+
+        <div class="eyebrow">YOUR NEXT BATTLE AWAITS</div>
+
+        <h2>
+            SEE YOU <span>IN-GAME.</span>
+        </h2>
+
+        <p>
+            Prepare yourself for BedrockPvPMc.
+            The fight is only getting started.
+        </p>
+
+        <a href="#join" class="btn">
+            SERVER INFORMATION
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-inner">
+
+            <div>
+                <div class="footer-title">
+                    BEDROCK<span>PVP</span>MC
+                </div>
+
+                <p>Server Owner: KoziFr</p>
+
+                <p id="footerYear">
+                    Copyright © 2026-2027 KoziFr.
+                    All rights reserved.
+                </p>
+            </div>
+
+            <div class="copyright-notice">
+
+                <strong> COPYRIGHT NOTICE</strong>
+
+                <p>
+                    Copyright © 2026-2027 KoziFr.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    The BedrockPvPMc name, original branding,
+                    original website design, original source code,
+                    written content, and original graphics are
+                    claimed as the property of KoziFr unless
+                    otherwise stated.
+                </p>
+
+                <p>
+                    Unauthorized copying, redistribution,
+                    modification, or commercial reuse of
+                    original protected materials is prohibited
+                    without written permission from the owner.
+                </p>
+
+                <p>
+                    Minecraft is a trademark of Mojang Studios.
+                    BedrockPvPMc is an independent project and
+                    is not affiliated with, endorsed by,
+                    or sponsored by Mojang Studios or Microsoft.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+
+</div>
+
+<div class="toast" id="toast">
+    Copied to clipboard!
+</div>
+
+
+<!-- ===================================== -->
+<!-- JAVASCRIPT                            -->
+<!-- ===================================== -->
+
+<script>
+
+// =====================================
+// LAUNCH COUNTDOWN
+// =====================================
+
+// February 28, 2027 at midnight Eastern Time.
+// EST is UTC-05:00 on this date.
+
+const LAUNCH_DATE = new Date(
+    "2027-02-28T00:00:00-05:00"
+).getTime();
+
+const gate = document.getElementById("launchGate");
+const website = document.getElementById("mainWebsite");
+
+function unlockWebsite() {
+
+    // Hide countdown.
+    gate.style.display = "none";
+
+    // Reveal the complete website.
+    website.hidden = false;
+
+    // Update browser title.
+    document.title = "BedrockPvPMc | Official Website";
+
+    // Put visitor at top of page.
+    window.scrollTo(0, 0);
+
+}
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const remaining = LAUNCH_DATE - now;
+
+    // Automatically unlock at zero.
+    if (remaining <= 0) {
+
+        clearInterval(countdownInterval);
+        unlockWebsite();
+        return;
+
+    }
+
+    const days = Math.floor(
+        remaining / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (remaining % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (remaining % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (remaining % (1000 * 60)) /
+        1000
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(3, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+}
+
+// Start countdown immediately.
+updateCountdown();
+
+const countdownInterval = setInterval(
+    updateCountdown,
+    1000
+);
+
+
+// =====================================
+// SERVER INFORMATION
+// =====================================
+
+const SERVER_IP = "bedrockpvpmc.com";
+const SERVER_PORT = "19132";
+
+
+// =====================================
+// COPY IP BUTTON
+// =====================================
+
+async function copyText(value) {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(value);
+
+        } else {
+
+            const input = document.createElement("textarea");
+
+            input.value = value;
+            document.body.appendChild(input);
+
+            input.select();
+
+            const success = document.execCommand("copy");
+
+            input.remove();
+
+            if (!success) {
+                throw new Error("Copy failed");
+            }
+
+        }
+
+        showToast("Copied: " + value);
+
+    } catch (error) {
+
+        showToast("Please copy manually: " + value);
+
+    }
+
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const type = button.dataset.copy;
+
+        if (type === "ip") {
+            copyText(SERVER_IP);
+        }
+
+        if (type === "port") {
+            copyText(SERVER_PORT);
+        }
+
+    });
+
+});
+
+
+// =====================================
+// NOTIFICATION
+// =====================================
+
+let toastTimeout;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimeout);
+
+    toastTimeout = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2300);
+
+}
+
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
+const menuButton = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+
+    navLinks.classList.toggle("open");
+
+    const expanded = navLinks.classList.contains("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(expanded)
+    );
+
+    menuButton.textContent = expanded ? "×" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+        menuButton.textContent = "☰";
+        menuButton.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+// =====================================
+// COPYRIGHT YEAR
+// =====================================
+
+document.getElementById("footerYear").textContent =
+    "Copyright © 2026-" +
+    new Date().getFullYear() +
+    " KoziFr. All rights reserved.";
+
+</script>
+
+</body>
+</html>
