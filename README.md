@@ -72,16 +72,6 @@ The official website includes:
 - Frequently Asked Questions.
 - Responsive desktop and mobile design.
 
-## 📁 Project Structure
-
-```text
-bedrockpvpmc/
-│
-├── index.html
-├── README.md
-└── COPYRIGHT.md
-```
-
 ## 👑 Project Ownership
 
 **Owner:** KoziFr
