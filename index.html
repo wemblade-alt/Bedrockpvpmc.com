@@ -3,11 +3,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d12">
 <meta name="author" content="KoziFr">
 <meta name="description" content="BedrockPvPMc - Competitive Minecraft Bedrock PvP.">
-<meta name="copyright" content="Copyright © 2026-2027 KoziFr. All rights reserved.">
+<meta name="copyright" content="Copyright 2026-2027 KoziFr. All rights reserved.">
 <title>BedrockPvPMc | Official Website</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,6 @@
 :root {
   --bg:#080d12;
   --panel:#111b24;
-  --panel2:#17232d;
   --green:#b8f35a;
   --cyan:#67e8f9;
   --text:#f3f8fa;
@@ -27,42 +26,29 @@
 }
 
 * {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth;scroll-padding-top:90px}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
 body {
   background:var(--bg);
   color:var(--text);
   font-family:var(--body);
   overflow-x:hidden;
 }
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 75% 5%,rgba(103,232,249,.09),transparent 35%),
-    radial-gradient(ellipse at 10% 55%,rgba(184,243,90,.06),transparent 35%),
-    #080d12;
-}
 a {color:inherit;text-decoration:none}
 button,input {font:inherit}
 button {cursor:pointer}
 .container {width:min(1160px,calc(100% - 40px));margin:auto}
-.hidden {display:none!important}
-
-/* GENERAL */
 
 .topline {
   height:3px;
   background:linear-gradient(90deg,var(--green),var(--cyan),transparent);
 }
+
 .btn {
-  min-height:47px;
-  padding:0 20px;
+  min-height:46px;
+  padding:0 19px;
   display:inline-flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   border:0;
   border-radius:7px;
   font-size:10px;
@@ -73,16 +59,15 @@ button {cursor:pointer}
 }
 .btn:hover {transform:translateY(-3px)}
 .btn-primary {
-  color:#10190b;
   background:var(--green);
-  box-shadow:0 8px 25px rgba(184,243,90,.13);
+  color:#10190b;
 }
-.btn-primary:hover {background:#d0ff83}
 .btn-outline {
-  color:white;
   background:rgba(255,255,255,.04);
+  color:white;
   border:1px solid var(--border);
 }
+
 .eyebrow {
   color:var(--green);
   font-size:10px;
@@ -91,25 +76,22 @@ button {cursor:pointer}
   text-transform:uppercase;
 }
 .section {padding:90px 0}
-.section-heading {margin-bottom:35px}
+.section-heading {margin-bottom:36px}
 .section-heading h2 {
-  font:900 clamp(43px,7vw,70px)/.95 var(--display);
+  font:900 clamp(43px,6vw,68px)/.95 var(--display);
   text-transform:uppercase;
   margin-top:12px;
 }
 .section-heading p {
-  max-width:600px;
+  max-width:580px;
   color:var(--muted);
   font-size:12px;
   line-height:1.9;
-  margin-top:13px;
+  margin-top:12px;
 }
 
 /* COUNTDOWN */
 
-body.launch-locked > :not(#launchGate):not(#authLayer) {
-  display:none!important;
-}
 #launchGate {
   position:fixed;
   inset:0;
@@ -119,11 +101,12 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   overflow:auto;
   padding:25px 18px;
   background:
-    radial-gradient(ellipse at 50% 15%,rgba(103,232,249,.13),transparent 38%),
-    radial-gradient(ellipse at 12% 85%,rgba(184,243,90,.09),transparent 33%),
+    radial-gradient(ellipse at 50% 18%,rgba(103,232,249,.13),transparent 38%),
+    radial-gradient(ellipse at 15% 85%,rgba(184,243,90,.08),transparent 35%),
     #080d12;
 }
 #launchGate[hidden] {display:none}
+
 #launchGate::before {
   content:"";
   position:absolute;
@@ -131,13 +114,13 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   pointer-events:none;
   opacity:.25;
   background-image:
-    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:50px 50px;
-  mask-image:radial-gradient(ellipse at center,black,transparent 85%);
 }
+
 .gate-shell {
-  width:min(950px,100%);
+  width:min(920px,100%);
   position:relative;
   z-index:2;
   margin:auto;
@@ -146,13 +129,13 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:20px;
-  margin-bottom:clamp(35px,7vh,75px);
+  gap:18px;
+  margin-bottom:65px;
 }
 .gate-brand {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:11px;
   font-size:16px;
   font-weight:900;
 }
@@ -161,40 +144,31 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   height:40px;
   display:grid;
   place-items:center;
-  background:linear-gradient(135deg,var(--green),#67bd3c);
-  color:#10190b;
+  background:linear-gradient(135deg,var(--green),#69c93d);
+  color:#10200b;
   font-weight:900;
   font-size:23px;
   clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);
 }
 .gate-brand span:last-child span {color:var(--green)}
-.gate-actions {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.gate-actions {display:flex;align-items:center;gap:12px}
 .gate-status {
-  padding:9px 13px;
-  border:1px solid rgba(184,243,90,.22);
+  padding:9px 12px;
+  border:1px solid rgba(184,243,90,.23);
   border-radius:30px;
-  color:var(--green);
   background:rgba(184,243,90,.06);
+  color:var(--green);
   font-size:9px;
   font-weight:900;
-  letter-spacing:1.5px;
+  letter-spacing:1px;
   text-transform:uppercase;
 }
 .gate-main {text-align:center}
-.gate-eyebrow {
-  color:var(--green);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:4px;
-}
+.gate-eyebrow {color:var(--green);font-size:10px;font-weight:900;letter-spacing:4px}
 .gate-title {
-  font:900 clamp(60px,11vw,116px)/.86 var(--display);
+  font:900 clamp(59px,11vw,112px)/.87 var(--display);
   text-transform:uppercase;
-  margin:24px 0 19px;
+  margin:23px 0;
 }
 .gate-title span {
   display:block;
@@ -202,60 +176,56 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   text-shadow:0 0 40px rgba(184,243,90,.2);
 }
 .gate-copy {
-  max-width:590px;
+  max-width:580px;
   margin:auto;
   color:var(--muted);
   font-size:13px;
   line-height:1.9;
 }
 .count-label {
-  margin:38px 0 15px;
-  color:#c6d1d7;
+  margin:40px 0 15px;
   font-size:10px;
   font-weight:900;
   letter-spacing:3px;
-  text-transform:uppercase;
+  color:#d0d9dd;
 }
 .countdown {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
-  max-width:700px;
+  max-width:720px;
   margin:auto;
 }
 .time-box {
-  padding:23px 8px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid rgba(103,232,249,.16);
+  padding:22px 7px;
+  border:1px solid rgba(103,232,249,.17);
   border-radius:10px;
-  background:linear-gradient(145deg,#172630,#0e171e);
-  box-shadow:0 15px 45px rgba(0,0,0,.25);
+  background:linear-gradient(145deg,#172630,#0c141b);
 }
 .time-box strong {
   display:block;
-  color:var(--green);
   font:900 clamp(40px,7vw,70px)/1 var(--display);
   font-variant-numeric:tabular-nums;
+  color:var(--green);
 }
 .time-box span {
   display:block;
-  color:var(--muted);
   margin-top:10px;
+  color:var(--muted);
   font-size:9px;
   font-weight:900;
   letter-spacing:2px;
 }
 .launch-date {
-  color:var(--cyan);
   margin-top:20px;
+  color:var(--cyan);
   font-size:11px;
   font-weight:900;
   letter-spacing:1.5px;
 }
 .owner-credit {
-  margin-top:29px;
-  padding-top:22px;
+  margin-top:30px;
+  padding-top:24px;
   border-top:1px solid var(--border);
 }
 .owner-credit p {
@@ -267,18 +237,18 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
 .owner-credit strong {
   display:block;
   color:var(--green);
-  font:900 37px var(--display);
+  font:900 36px var(--display);
   margin-top:5px;
 }
 .gate-footer {
-  margin-top:28px;
-  color:#687780;
+  margin-top:25px;
+  color:#697984;
   font-size:9px;
   line-height:1.9;
   text-align:center;
 }
 
-/* BLACK HOLE LAUNCH TRANSITION */
+/* BLACK HOLE LAUNCH ANIMATION */
 
 #launchTransition[hidden] {display:none}
 #launchTransition {
@@ -293,7 +263,7 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
 }
 @keyframes transitionFade {
   0% {opacity:0}
-  8%,78% {opacity:1}
+  9%,78% {opacity:1}
   100% {opacity:0}
 }
 #launchTransition::before {
@@ -301,47 +271,56 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   position:absolute;
   inset:-20%;
   background:
-    radial-gradient(2px 2px at 15% 25%,white 50%,transparent 60%),
-    radial-gradient(2px 2px at 80% 35%,var(--cyan) 50%,transparent 60%),
-    radial-gradient(2px 2px at 63% 80%,white 50%,transparent 60%),
-    radial-gradient(2px 2px at 35% 73%,var(--green) 50%,transparent 60%);
-  animation:starMotion 4.8s ease both;
+    radial-gradient(2px 2px at 12% 20%,white 50%,transparent 60%),
+    radial-gradient(2px 2px at 80% 30%,var(--cyan) 50%,transparent 60%),
+    radial-gradient(2px 2px at 65% 80%,var(--green) 50%,transparent 60%);
+  animation:starDrift 4.8s ease both;
 }
-@keyframes starMotion {
-  from {transform:scale(1.4) rotate(-8deg);opacity:0}
+@keyframes starDrift {
+  from {transform:scale(1.5) rotate(-10deg);opacity:0}
   25% {opacity:1}
-  to {transform:scale(.7) rotate(9deg);opacity:.2}
+  to {transform:scale(.7) rotate(10deg);opacity:.2}
 }
-.blackhole {
-  width:min(76vw,650px);
-  aspect-ratio:1;
+#launchTransition::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle,white 0,rgba(103,232,249,.55) 7%,rgba(184,243,90,.15) 20%,transparent 55%);
+  animation:launchFlash 4.8s ease both;
+}
+@keyframes launchFlash {
+  0%,57% {opacity:0;transform:scale(.1)}
+  67% {opacity:1;transform:scale(.8)}
+  76% {opacity:.3;transform:scale(1.7)}
+  100% {opacity:0;transform:scale(2.4)}
+}
+.black-hole {
   position:relative;
+  width:min(78vw,650px);
+  aspect-ratio:1;
   display:grid;
   place-items:center;
-  transform:scale(.05);
+  transform:scale(.04) rotate(-35deg);
   opacity:0;
-  animation:blackholeExpand 4.1s cubic-bezier(.14,.72,.18,1) both;
-  filter:drop-shadow(0 0 45px rgba(103,232,249,.2));
+  animation:holeExpand 4s cubic-bezier(.14,.72,.18,1) both;
+  filter:drop-shadow(0 0 45px rgba(103,232,249,.25));
 }
-@keyframes blackholeExpand {
+@keyframes holeExpand {
   0% {opacity:0;transform:scale(.04) rotate(-35deg)}
-  12% {opacity:1;transform:scale(.25) rotate(-20deg)}
-  48% {opacity:1;transform:scale(1) rotate(10deg)}
+  14% {opacity:1;transform:scale(.3) rotate(-20deg)}
+  49% {opacity:1;transform:scale(1) rotate(12deg)}
   70% {opacity:1;transform:scale(1.2) rotate(35deg)}
-  100% {opacity:0;transform:scale(2.2) rotate(80deg)}
+  100% {opacity:0;transform:scale(2.1) rotate(75deg)}
 }
 .hole-glow {
   position:absolute;
   width:70%;
   height:70%;
   border-radius:50%;
-  background:radial-gradient(circle,transparent 35%,rgba(103,232,249,.18),rgba(255,128,66,.18),transparent 72%);
-  filter:blur(20px);
-  animation:glowPulse 1.5s infinite alternate;
-}
-@keyframes glowPulse {
-  from {transform:scale(.85)}
-  to {transform:scale(1.15)}
+  background:radial-gradient(circle,transparent 35%,rgba(103,232,249,.2),rgba(255,128,66,.2),transparent 72%);
+  filter:blur(22px);
 }
 .hole-ring {
   position:absolute;
@@ -366,20 +345,15 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   height:38%;
   transform:rotateX(70deg) rotateZ(-44deg);
 }
-@keyframes ringSpin {
-  to {rotate:0 0 1 360deg}
-}
+@keyframes ringSpin {to {rotate:0 0 1 360deg}}
 .hole-core {
   position:absolute;
   width:37%;
   aspect-ratio:1;
-  border-radius:50%;
   z-index:2;
-  background:radial-gradient(circle,#000 0 56%,#010206 66%,transparent 73%);
-  box-shadow:
-    0 0 28px 12px rgba(103,232,249,.24),
-    0 0 70px 20px rgba(255,128,66,.2),
-    0 0 130px 35px rgba(103,232,249,.12);
+  border-radius:50%;
+  background:radial-gradient(circle,#000 0 55%,#010206 67%,transparent 74%);
+  box-shadow:0 0 28px 12px rgba(103,232,249,.25),0 0 75px 20px rgba(255,128,66,.2);
 }
 .shockwave {
   position:absolute;
@@ -398,7 +372,7 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
 .transition-text {
   position:absolute;
   z-index:4;
-  bottom:12vh;
+  bottom:10vh;
   text-align:center;
   opacity:0;
   animation:textAppear 1s ease 3s both;
@@ -408,7 +382,6 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   font-size:10px;
   font-weight:900;
   letter-spacing:4px;
-  text-transform:uppercase;
 }
 .transition-text strong {
   display:block;
@@ -421,21 +394,21 @@ body.launch-locked > :not(#launchGate):not(#authLayer) {
   from {opacity:0;transform:translateY(20px)}
 }
 
-/* HEADER AND NAVIGATION */
+/* WEBSITE HEADER */
 
-.nav-wrap {
+header {
   position:sticky;
   top:0;
   z-index:100;
-  border-bottom:1px solid var(--border);
   background:rgba(8,13,18,.94);
-  backdrop-filter:blur(16px);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
 nav {
   min-height:76px;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:20px;
 }
 .brand {
@@ -448,106 +421,102 @@ nav {
 .nav-links {
   display:flex;
   align-items:center;
-  gap:28px;
+  gap:25px;
 }
 .nav-links a {
-  color:#a8b5bd;
+  color:#a1afb8;
   font-size:10px;
   font-weight:900;
   letter-spacing:1px;
   text-transform:uppercase;
-  transition:.2s;
 }
 .nav-links a:hover {color:var(--green)}
-.nav-right {display:flex;align-items:center;gap:12px}
+.nav-right {display:flex;align-items:center;gap:10px}
 .menu-toggle {
   display:none;
   background:transparent;
-  border:1px solid var(--border);
   color:white;
-  padding:10px 14px;
-  border-radius:6px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:10px 13px;
 }
 
 /* HERO */
 
 .hero {
   min-height:650px;
-  display:grid;
+  display:flex;
   align-items:center;
-  position:relative;
-  overflow:hidden;
   background:
-    radial-gradient(ellipse at 78% 45%,rgba(103,232,249,.09),transparent 35%),
-    radial-gradient(ellipse at 20% 80%,rgba(184,243,90,.07),transparent 35%);
+    radial-gradient(ellipse at 80% 40%,rgba(103,232,249,.09),transparent 35%),
+    radial-gradient(ellipse at 15% 80%,rgba(184,243,90,.07),transparent 35%);
 }
 .hero-grid {
   display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
+  grid-template-columns:1fr 1fr;
   gap:30px;
-  padding:75px 0;
+  align-items:center;
+  padding:70px 0;
 }
 .hero h1 {
-  font:900 clamp(65px,9vw,112px)/.86 var(--display);
+  font:900 clamp(65px,9vw,110px)/.87 var(--display);
   text-transform:uppercase;
-  margin:24px 0;
+  margin:23px 0;
 }
 .hero h1 span {color:var(--green)}
 .hero-copy {
+  max-width:500px;
   color:var(--muted);
   font-size:14px;
-  max-width:500px;
   line-height:1.9;
 }
 .hero-buttons {display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .arena {
-  height:380px;
+  height:370px;
   display:grid;
   place-items:center;
   position:relative;
 }
 .arena-ring {
   position:absolute;
-  width:300px;
-  height:300px;
-  border:1px solid rgba(103,232,249,.22);
+  width:310px;
+  height:310px;
+  border:1px solid rgba(103,232,249,.2);
   border-radius:50%;
   transform:rotateX(65deg);
-  box-shadow:0 0 50px rgba(103,232,249,.08);
 }
-.arena-ring.ring2 {
-  width:410px;
-  height:410px;
-  border-color:rgba(184,243,90,.16);
+.arena-ring.two {
+  width:420px;
+  height:420px;
+  border-color:rgba(184,243,90,.13);
   transform:rotateX(65deg) rotateZ(35deg);
 }
 .arena-cube {
   width:145px;
   height:145px;
-  background:linear-gradient(145deg,var(--green),#4d8c33);
+  background:linear-gradient(145deg,var(--green),#467d32);
   border:2px solid rgba(255,255,255,.2);
   transform:rotate(45deg);
-  box-shadow:25px 25px 0 #263e2b,50px 50px 80px #0008;
-  animation:cubeFloat 5s ease-in-out infinite;
+  box-shadow:25px 25px 0 #243d2b,50px 50px 80px #0008;
+  animation:float 5s ease-in-out infinite;
 }
-@keyframes cubeFloat {
-  50% {transform:rotate(55deg) translateY(-16px)}
+@keyframes float {
+  50% {transform:rotate(55deg) translateY(-15px)}
 }
 
 /* SERVER IP */
 
-.server-strip {position:relative;z-index:2;margin-top:-25px}
+.server-strip {margin-top:-25px;position:relative;z-index:2}
 .server-card {
+  border:1px solid rgba(184,243,90,.24);
+  background:linear-gradient(100deg,rgba(184,243,90,.1),var(--panel));
+  border-radius:10px;
+  padding:25px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:20px;
   flex-wrap:wrap;
-  padding:25px;
-  border:1px solid rgba(184,243,90,.24);
-  border-radius:10px;
-  background:linear-gradient(110deg,rgba(184,243,90,.09),var(--panel));
 }
 .server-card p {
   color:var(--green);
@@ -556,18 +525,18 @@ nav {
   font-weight:900;
 }
 .server-card h2 {
-  font:800 28px var(--display);
+  font:800 29px var(--display);
   text-transform:uppercase;
-  margin-top:6px;
+  margin-top:5px;
 }
-.ip-side {display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.ip-side {display:flex;align-items:center;gap:12px}
 .ip-address {
   color:var(--green);
-  font-weight:900;
   font-family:monospace;
+  font-weight:900;
 }
 
-/* GAME MODE CARDS */
+/* GAME MODES */
 
 .mode-grid {
   display:grid;
@@ -575,7 +544,7 @@ nav {
   gap:14px;
 }
 .mode-card {
-  min-height:210px;
+  min-height:205px;
   padding:25px;
   border:1px solid var(--border);
   border-radius:10px;
@@ -586,7 +555,7 @@ nav {
   transform:translateY(-6px);
   border-color:rgba(184,243,90,.4);
 }
-.mode-icon {font-size:29px;margin-bottom:22px;color:var(--green)}
+.mode-icon {font-size:28px;margin-bottom:20px;color:var(--green)}
 .mode-card h3 {
   font:800 27px var(--display);
   text-transform:uppercase;
@@ -607,15 +576,15 @@ nav {
 }
 .store-notice {
   padding:20px;
-  margin-bottom:25px;
   border:1px solid rgba(184,243,90,.22);
   border-radius:9px;
   background:rgba(184,243,90,.055);
   text-align:center;
+  margin-bottom:25px;
 }
 .store-notice strong {
-  color:var(--green);
   display:block;
+  color:var(--green);
   font-size:12px;
   letter-spacing:1px;
 }
@@ -635,14 +604,14 @@ nav {
   padding:24px;
   border:1px solid var(--border);
   border-radius:10px;
-  background:linear-gradient(145deg,#16232c,#0c1218);
+  background:linear-gradient(145deg,#16232c,#0b1117);
   transition:.25s;
 }
 .store-card:hover {
   transform:translateY(-5px);
   border-color:rgba(184,243,90,.35);
 }
-.store-icon {font-size:27px;margin-bottom:18px}
+.store-icon {font-size:28px;margin-bottom:18px}
 .store-card h3 {
   font:800 26px var(--display);
   text-transform:uppercase;
@@ -655,23 +624,23 @@ nav {
 }
 .coming-soon {
   display:inline-block;
+  margin-top:18px;
+  padding:7px 10px;
   color:var(--green);
   background:rgba(184,243,90,.08);
-  border:1px solid rgba(184,243,90,.23);
+  border:1px solid rgba(184,243,90,.22);
   border-radius:4px;
-  padding:7px 10px;
-  margin-top:16px;
   font-size:9px;
   font-weight:900;
   letter-spacing:1px;
 }
 
-/* FEATURE STRIP */
+/* FEATURES */
 
 .feature-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  gap:15px;
 }
 .feature {
   padding:26px;
@@ -683,9 +652,13 @@ nav {
   text-transform:uppercase;
   margin-bottom:9px;
 }
-.feature p {color:var(--muted);font-size:11px;line-height:1.8}
+.feature p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
 
-/* HOW TO JOIN */
+/* JOIN */
 
 .join-grid {
   display:grid;
@@ -705,13 +678,17 @@ nav {
 }
 .join-step {
   display:flex;
-  gap:14px;
-  align-items:flex-start;
+  justify-content:space-between;
+  gap:15px;
   padding:15px 0;
   border-bottom:1px solid var(--border);
 }
 .join-step strong {color:var(--green)}
-.join-step p {color:var(--muted);font-size:11px;line-height:1.8}
+.join-step p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
 
 /* FAQ */
 
@@ -730,17 +707,17 @@ details p {
   padding-top:13px;
 }
 
-/* FINAL BANNER AND FOOTER */
+/* FINAL CTA AND FOOTER */
 
 .cta-panel {
   text-align:center;
   padding:75px 20px;
   border:1px solid rgba(184,243,90,.22);
   border-radius:13px;
-  background:radial-gradient(ellipse at center,rgba(184,243,90,.12),transparent 65%),var(--panel);
+  background:radial-gradient(ellipse at center,rgba(184,243,90,.1),transparent 65%),var(--panel);
 }
 .cta-panel h2 {
-  font:900 clamp(44px,7vw,82px) var(--display);
+  font:900 clamp(45px,7vw,82px) var(--display);
   text-transform:uppercase;
   margin:15px 0;
 }
@@ -752,44 +729,23 @@ details p {
   margin-bottom:23px;
 }
 footer {
-  padding:35px 0;
   border-top:1px solid var(--border);
-  color:#778690;
+  padding:35px 0;
+  color:var(--muted);
   font-size:10px;
-  line-height:1.9;
+  line-height:2;
 }
 .footer-inner {
   display:flex;
   justify-content:space-between;
-  align-items:flex-start;
-  gap:22px;
+  gap:25px;
   flex-wrap:wrap;
 }
-.footer-inner strong {color:var(--green)}
-.footer-copy {max-width:600px}
+.footer-brand {color:white;font-weight:900;font-size:16px}
+.footer-brand span {color:var(--green)}
+.footer-copy {max-width:650px}
 
-/* TOAST */
-
-.toast {
-  position:fixed;
-  bottom:24px;
-  left:50%;
-  z-index:20000;
-  transform:translate(-50%,20px);
-  opacity:0;
-  pointer-events:none;
-  padding:13px 19px;
-  color:var(--green);
-  background:#142019;
-  border:1px solid rgba(184,243,90,.3);
-  border-radius:7px;
-  font-size:11px;
-  font-weight:800;
-  transition:.25s;
-}
-.toast.show {opacity:1;transform:translate(-50%,0)}
-
-/* ACCOUNT MODAL */
+/* LOGIN / REGISTER WINDOW */
 
 #authLayer[hidden] {display:none!important}
 #authLayer {
@@ -823,7 +779,7 @@ footer {
   text-transform:uppercase;
   margin:5px 0;
 }
-.auth-card .subtext {
+.auth-subtitle {
   color:var(--muted);
   font-size:11px;
   line-height:1.8;
@@ -921,17 +877,36 @@ footer {
 }
 .auth-account strong {color:var(--green)}
 .auth-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.auth-actions button[hidden] {display:none}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  z-index:20000;
+  bottom:24px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  padding:13px 19px;
+  color:var(--green);
+  background:#142019;
+  border:1px solid rgba(184,243,90,.3);
+  border-radius:7px;
+  font-size:11px;
+  font-weight:800;
+  transition:.25s;
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
 
 /* MOBILE */
 
 @media(max-width:850px) {
   .hero-grid {grid-template-columns:1fr 1fr}
   .mode-grid,.store-grid {grid-template-columns:repeat(2,1fr)}
-  .nav-links {gap:15px}
 }
 @media(max-width:700px) {
-  .gate-top {align-items:flex-start;flex-direction:column}
+  .gate-top {align-items:flex-start;flex-direction:column;margin-bottom:40px}
   .gate-actions {width:100%;justify-content:space-between}
   .gate-status {font-size:8px}
   .gate-title {font-size:clamp(58px,15vw,85px)}
@@ -940,7 +915,6 @@ footer {
   .time-box {padding:17px 3px}
   .time-box strong {font-size:37px}
   .time-box span {font-size:8px;letter-spacing:1px}
-  .gate-bottom {font-size:8px}
   nav {min-height:66px}
   .nav-links {
     display:none;
@@ -948,26 +922,25 @@ footer {
     top:66px;
     left:0;
     right:0;
-    padding:18px 22px;
+    padding:20px;
     flex-direction:column;
-    align-items:stretch;
+    align-items:flex-start;
     background:#0b1219;
     border-bottom:1px solid var(--border);
   }
   .nav-links.open {display:flex}
-  .nav-links a {padding:13px 0;border-bottom:1px solid var(--border)}
+  .nav-links a {padding:12px 0}
   .nav-right .btn {display:none}
   .menu-toggle {display:block}
   .hero {min-height:auto}
   .hero-grid {grid-template-columns:1fr;padding:65px 0}
-  .arena {height:270px}
+  .arena {height:250px}
   .arena-cube {width:100px;height:100px}
   .arena-ring {width:230px;height:230px}
-  .arena-ring.ring2 {width:320px;height:320px}
+  .arena-ring.two {width:320px;height:320px}
   .server-strip {margin-top:0}
   .server-card {align-items:flex-start;flex-direction:column}
-  .ip-side {width:100%}
-  .ip-address {font-size:13px}
+  .ip-side {width:100%;flex-wrap:wrap}
   .mode-grid,.store-grid,.feature-grid,.join-grid {grid-template-columns:1fr}
   .section {padding:70px 0}
   .footer-inner {flex-direction:column}
@@ -983,7 +956,7 @@ footer {
 </style>
 </head>
 
-<body class="launch-locked">
+<body>
 
 <!-- COUNTDOWN PAGE -->
 
@@ -1003,7 +976,7 @@ footer {
     </div>
 
     <div class="gate-main">
-      <div class="gate-eyebrow">THE ARENA IS BEING PREPARED</div>
+      <div class="gate-eyebrow">The arena is being prepared</div>
 
       <h1 class="gate-title">
         SOMETHING BIG<br>
@@ -1052,13 +1025,10 @@ footer {
       Server address: bedrockpvpmc.com<br>
       © 2026-2027 KoziFr. All rights reserved.
     </div>
-
   </div>
 
-  <!-- BLACK HOLE ANIMATION -->
-
   <div id="launchTransition" hidden>
-    <div class="blackhole">
+    <div class="black-hole">
       <div class="hole-glow"></div>
       <div class="hole-ring back"></div>
       <div class="hole-ring"></div>
@@ -1085,12 +1055,12 @@ footer {
 
     <div class="eyebrow">BEDROCKPVPMC ACCOUNT</div>
     <h2 id="authTitle">Welcome Back.</h2>
-    <p class="subtext">Sign in or create your BedrockPvPMc account.</p>
+    <p class="auth-subtitle">Sign in or create your BedrockPvPMc account.</p>
 
     <div id="authForms">
       <div class="auth-tabs">
-        <button class="auth-tab active" id="loginTab">LOGIN</button>
-        <button class="auth-tab" id="registerTab">REGISTER</button>
+        <button class="auth-tab active" id="loginTab" type="button">LOGIN</button>
+        <button class="auth-tab" id="registerTab" type="button">REGISTER</button>
       </div>
 
       <form class="auth-form" id="loginForm">
@@ -1142,10 +1112,10 @@ footer {
       <p id="signedInRole">Community Member</p>
 
       <div class="auth-actions">
-        <button class="btn btn-primary" id="openWebsiteButton" hidden>
+        <button class="btn btn-primary" id="openWebsiteButton" type="button" hidden>
           OPEN WEBSITE PREVIEW
         </button>
-        <button class="btn btn-outline" id="logoutButton">
+        <button class="btn btn-outline" id="logoutButton" type="button">
           SIGN OUT
         </button>
       </div>
@@ -1157,35 +1127,35 @@ footer {
 
 <!-- MAIN WEBSITE -->
 
-<div class="topline"></div>
+<div id="mainWebsite" hidden>
 
-<header class="nav-wrap">
-  <div class="container">
-    <nav>
-      <a href="#home" class="brand">
-        <div class="brand-mark">B</div>
-        <div class="brand-name">BEDROCK<span>PVP</span>MC</div>
-      </a>
+  <div class="topline"></div>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#modes">Game Modes</a>
-        <a href="#store">Store</a>
-        <a href="#join">How To Join</a>
-        <a href="#faq">FAQ</a>
-      </div>
+  <header>
+    <div class="container">
+      <nav>
 
-      <div class="nav-right">
-        <button class="btn btn-outline" data-open-auth id="navAuthButton">
-          ACCOUNT
-        </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      </div>
-    </nav>
-  </div>
-</header>
+        <a href="#home" class="brand">
+          <div class="brand-mark">B</div>
+          <div class="brand-name">BEDROCK<span>PVP</span>MC</div>
+        </a>
 
-<main>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#modes">Game Modes</a>
+          <a href="#store">Store</a>
+          <a href="#join">How To Join</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="btn btn-outline" data-open-auth id="navAuthButton">ACCOUNT</button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
+        </div>
+
+      </nav>
+    </div>
+  </header>
 
   <!-- HERO -->
 
@@ -1204,18 +1174,18 @@ footer {
           <p class="hero-copy">
             Welcome to BedrockPvPMc. A competitive Minecraft Bedrock
             experience built around PvP, skill, improvement, and community.
-            Train your mechanics, challenge players, and make your name.
+            Train your mechanics, challenge your rivals, and make every match count.
           </p>
 
           <div class="hero-buttons">
-            <a href="#join" class="btn btn-primary">CONNECT NOW ↗</a>
+            <a href="#join" class="btn btn-primary">CONNECT NOW</a>
             <a href="#modes" class="btn btn-outline">EXPLORE MODES</a>
           </div>
         </div>
 
         <div class="arena">
           <div class="arena-ring"></div>
-          <div class="arena-ring ring2"></div>
+          <div class="arena-ring two"></div>
           <div class="arena-cube"></div>
         </div>
 
@@ -1234,7 +1204,7 @@ footer {
 
       <div class="ip-side">
         <span class="ip-address" id="serverIpText">bedrockpvpmc.com</span>
-        <button class="btn btn-primary" data-copy-ip>COPY IP</button>
+        <button class="btn btn-primary" data-copy-ip type="button">COPY IP</button>
       </div>
     </div>
   </div>
@@ -1246,9 +1216,11 @@ footer {
 
       <div class="section-heading">
         <div class="eyebrow">CHOOSE YOUR BATTLE</div>
-        <h2>ENTER THE ARENA.</h2>
-        <p>Different ways to test your skill. Choose your challenge and
-          get ready to compete.</p>
+        <h2>GAME MODES</h2>
+        <p>
+          Different ways to test your skill. Find your rhythm,
+          learn the matchups, and push your game forward.
+        </p>
       </div>
 
       <div class="mode-grid">
@@ -1300,15 +1272,15 @@ footer {
 
       <div class="section-heading">
         <div class="eyebrow">BEDROCKPVPMC STORE</div>
-        <h2>GEAR UP.<br>STAND OUT.</h2>
+        <h2>THE STORE</h2>
         <p>Customize your identity with future ranks, cosmetics,
-          effects, and exclusive extras.</p>
+          visual effects, and exclusive extras.</p>
       </div>
 
       <div class="store-notice">
         <strong>THE STORE IS CURRENTLY UNDER DEVELOPMENT</strong>
-        <p>All store categories are coming soon. Purchases are not
-          available yet. Watch for future announcements!</p>
+        <p>All categories are coming soon. Purchases and rewards
+          are not available yet. Watch for future announcements!</p>
       </div>
 
       <div class="store-grid">
@@ -1345,7 +1317,7 @@ footer {
           <div class="store-icon">🎭</div>
           <h3>Emotes & Poses</h3>
           <p>Express yourself with special emotes and animations.</p>
-          <span class="coming-soON">COMING SOON</span>
+          <span class="coming-soon">COMING SOON</span>
         </article>
 
         <article class="store-card">
@@ -1366,13 +1338,14 @@ footer {
 
       <div class="section-heading">
         <div class="eyebrow">WHY BEDROCKPVPMC</div>
-        <h2>MADE FOR COMPETITION.</h2>
+        <h2>MADE FOR COMPETITION</h2>
       </div>
 
       <div class="feature-grid">
+
         <article class="feature">
           <h3>Bedrock First</h3>
-          <p>Made for the Minecraft Bedrock community and supported devices.</p>
+          <p>Made for the Bedrock community and supported devices.</p>
         </article>
 
         <article class="feature">
@@ -1382,10 +1355,10 @@ footer {
 
         <article class="feature">
           <h3>Make A Name</h3>
-          <p>Bring your best, challenge the community, and compete.</p>
+          <p>Challenge the community and compete for recognition.</p>
         </article>
-      </div>
 
+      </div>
     </div>
   </section>
 
@@ -1395,10 +1368,9 @@ footer {
     <div class="container">
 
       <div class="section-heading">
-        <div class="eyebrow">GET CONNECTED</div>
-        <h2>THREE STEPS.<br>ONE ARENA.</h2>
-        <p>Join using Minecraft Bedrock Edition and add the server
-          to your server list.</p>
+        <div class="eyebrow">READY TO CONNECT?</div>
+        <h2>HOW TO JOIN</h2>
+        <p>Follow these steps to add BedrockPvPMc to Minecraft Bedrock.</p>
       </div>
 
       <div class="join-grid">
@@ -1440,7 +1412,7 @@ footer {
             <strong id="detailPort">19132</strong>
           </div>
 
-          <button class="btn btn-primary" style="margin-top:20px" data-copy-ip>
+          <button class="btn btn-primary" style="margin-top:20px" data-copy-ip type="button">
             COPY SERVER IP
           </button>
         </div>
@@ -1456,7 +1428,7 @@ footer {
 
       <div class="section-heading">
         <div class="eyebrow">NEED HELP?</div>
-        <h2>QUICK ANSWERS.</h2>
+        <h2>FREQUENTLY ASKED QUESTIONS</h2>
       </div>
 
       <div class="faq-list">
@@ -1468,8 +1440,7 @@ footer {
 
         <details>
           <summary>What port should I use?</summary>
-          <p>The default page port is 19132. Verify this with your
-            server hosting provider before launch.</p>
+          <p>The default page port is 19132. Verify this with your server host.</p>
         </details>
 
         <details>
@@ -1484,13 +1455,12 @@ footer {
 
         <details>
           <summary>Who owns BedrockPvPMc?</summary>
-          <p>BedrockPvPMc is owned by KoziFr.</p>
+          <p>The server is owned by KoziFr.</p>
         </details>
 
         <details>
-          <summary>Is the store open?</summary>
-          <p>The store is currently under development. All categories
-            are marked Coming Soon.</p>
+          <summary>Is the store available?</summary>
+          <p>The store is under development. All categories are marked Coming Soon.</p>
         </details>
 
       </div>
@@ -1502,52 +1472,55 @@ footer {
   <section class="section">
     <div class="container">
       <div class="cta-panel">
-        <div class="eyebrow">YOUR FIGHT IS WAITING</div>
-        <h2>MAKE EVERY HIT <span>COUNT.</span></h2>
+        <div class="eyebrow">YOUR NEXT BATTLE AWAITS</div>
+        <h2>SEE YOU <span>IN-GAME.</span></h2>
         <p>Prepare yourself for BedrockPvPMc. The fight is only getting started.</p>
-        <button class="btn btn-primary" data-copy-ip>COPY SERVER IP</button>
+        <button class="btn btn-primary" data-copy-ip type="button">COPY SERVER IP</button>
       </div>
     </div>
   </section>
 
-</main>
+  <!-- FOOTER -->
 
-<!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
 
-<footer>
-  <div class="container footer-inner">
-    <div>
-      <strong>BEDROCKPVPMC</strong><br>
-      Owned by KoziFr
+      <div class="footer-brand">
+        BEDROCK<span>PVP</span>MC<br>
+        Owned by KoziFr
+      </div>
+
+      <div class="footer-copy">
+        Copyright © 2026-2027 KoziFr. All rights reserved.
+        The BedrockPvPMc name, original branding, website design,
+        source code, written content, and original graphics are
+        the property of KoziFr unless otherwise stated.
+
+        Unauthorized copying, redistribution, modification, or
+        commercial reuse of original protected materials is
+        prohibited without written permission.
+
+        Minecraft is a trademark of Mojang Studios.
+        BedrockPvPMc is an independent project and is not affiliated
+        with, endorsed by, or sponsored by Mojang Studios or Microsoft.
+      </div>
+
     </div>
+  </footer>
 
-    <div class="footer-copy">
-      Copyright © 2026-2027 KoziFr. All rights reserved.
-      The BedrockPvPMc name, original branding, original website
-      design, source code, text, and original graphics are claimed
-      as the property of KoziFr unless otherwise stated.
-      Unauthorized copying, redistribution, modification, or
-      commercial reuse of original protected materials is prohibited
-      without written permission.
-
-      Minecraft is a trademark of Mojang Studios.
-      BedrockPvPMc is an independent project and is not affiliated
-      with or endorsed by Mojang Studios or Microsoft.
-    </div>
-  </div>
-</footer>
+</div>
 
 <div class="toast" id="toast">Copied!</div>
 
-<!-- SUPABASE AUTHENTICATION LIBRARY -->
+<!-- SUPABASE LIBRARY -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-/* =====================================
-   WEBSITE SETTINGS
-===================================== */
+/* ======================================
+   BEDROCKPVPMC SETTINGS
+====================================== */
 
 const SERVER = {
   name: "BedrockPvPMc",
@@ -1557,26 +1530,25 @@ const SERVER = {
 
 const LAUNCH_AT = new Date("2027-02-28T00:00:00-05:00");
 
-/*
-  CONNECT YOUR SUPABASE PROJECT HERE.
+/* ======================================
+   YOUR CONNECTED SUPABASE PROJECT
+====================================== */
 
-  Use your Project URL and Publishable key.
-  NEVER use a service_role key in this file.
+const SUPABASE_URL =
+  "https://bavnahdctavewmrpvzeh.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_y-oUp_UBBhW7eHDr2ULtYA_eWuFElyq";
+
+/*
+  This is the public/publishable key.
+  NEVER replace it with a secret or service_role key.
 */
 
-const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
-
-/* =====================================
-   INITIALIZE SUPABASE
-===================================== */
-
 const supabaseReady =
-  window.supabase &&
+  Boolean(window.supabase) &&
   SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
-  SUPABASE_PUBLISHABLE_KEY &&
-  !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY");
+  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
 
 const authClient = supabaseReady
   ? window.supabase.createClient(
@@ -1585,24 +1557,19 @@ const authClient = supabaseReady
     )
   : null;
 
-/* =====================================
-   COUNTDOWN
-===================================== */
+/* ======================================
+   LAUNCH COUNTDOWN
+====================================== */
 
 const launchGate = document.getElementById("launchGate");
 const launchTransition = document.getElementById("launchTransition");
-
-const countdownElements = {
-  days: document.getElementById("countDays"),
-  hours: document.getElementById("countHours"),
-  minutes: document.getElementById("countMinutes"),
-  seconds: document.getElementById("countSeconds")
-};
+const mainWebsite = document.getElementById("mainWebsite");
 
 let countdownInterval = null;
 let transitionStarted = false;
 
 function revealWebsite(skipAnimation = false) {
+
   if (transitionStarted) return;
 
   transitionStarted = true;
@@ -1613,8 +1580,7 @@ function revealWebsite(skipAnimation = false) {
 
   if (skipAnimation) {
     launchGate.hidden = true;
-    document.body.classList.remove("launch-locked");
-    document.title = "BedrockPvPMc | Developer Preview";
+    mainWebsite.hidden = false;
     window.scrollTo(0, 0);
     return;
   }
@@ -1622,28 +1588,23 @@ function revealWebsite(skipAnimation = false) {
   launchGate.classList.add("is-transitioning");
   launchTransition.hidden = false;
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const duration = reducedMotion ? 900 : 4800;
+  const duration = reducedMotion ? 500 : 4800;
 
   setTimeout(() => {
     launchGate.hidden = true;
-    document.body.classList.remove("launch-locked");
-    document.title = "BedrockPvPMc | Official Website";
+    mainWebsite.hidden = false;
     window.scrollTo(0, 0);
   }, duration);
 }
 
 function updateCountdown() {
+
   const remaining = LAUNCH_AT.getTime() - Date.now();
 
   if (remaining <= 0) {
-    Object.values(countdownElements).forEach(element => {
-      element.textContent = "00";
-    });
-
     revealWebsite(false);
     return;
   }
@@ -1653,38 +1614,44 @@ function updateCountdown() {
   const minutes = Math.floor((remaining % 3600000) / 60000);
   const seconds = Math.floor((remaining % 60000) / 1000);
 
-  countdownElements.days.textContent = String(days).padStart(3, "0");
-  countdownElements.hours.textContent = String(hours).padStart(2, "0");
-  countdownElements.minutes.textContent = String(minutes).padStart(2, "0");
-  countdownElements.seconds.textContent = String(seconds).padStart(2, "0");
+  document.getElementById("countDays").textContent =
+    String(days).padStart(3, "0");
+
+  document.getElementById("countHours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("countMinutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("countSeconds").textContent =
+    String(seconds).padStart(2, "0");
 }
 
-/* =====================================
-   ACCOUNT ELEMENTS
-===================================== */
+/* ======================================
+   ACCOUNT SYSTEM
+====================================== */
 
 const authLayer = document.getElementById("authLayer");
+const authForms = document.getElementById("authForms");
+const authAccount = document.getElementById("authAccount");
 const authMessage = document.getElementById("authMessage");
 
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
-const authForms = document.getElementById("authForms");
-const authAccount = document.getElementById("authAccount");
-
 let signedInUser = null;
 let signedInProfile = null;
 
-/* =====================================
-   ACCOUNT MESSAGES
-===================================== */
-
 function setAuthMessage(message, type = "") {
+
   authMessage.textContent = message;
-  authMessage.className = "auth-message" + (type ? " " + type : "");
+
+  authMessage.className =
+    "auth-message" + (type ? " " + type : "");
 }
 
 function setAuthMode(mode) {
+
   const loginMode = mode === "login";
 
   loginForm.hidden = !loginMode;
@@ -1702,17 +1669,14 @@ function setAuthMode(mode) {
   setAuthMessage("");
 }
 
-/* =====================================
-   OPEN AND CLOSE LOGIN
-===================================== */
-
 function openAuth() {
+
   authLayer.hidden = false;
   document.body.style.overflow = "hidden";
 
   if (!authClient) {
     setAuthMessage(
-      "Account system not connected. Add your Supabase Project URL and Publishable key in the website settings, then run the database setup SQL.",
+      "Supabase is not connected. Check your Project URL, Publishable key, and database setup.",
       "error"
     );
     return;
@@ -1728,6 +1692,7 @@ function openAuth() {
 }
 
 function closeAuth() {
+
   authLayer.hidden = true;
   document.body.style.overflow = "";
 }
@@ -1748,11 +1713,12 @@ document.getElementById("registerTab").addEventListener("click", () => {
   setAuthMode("register");
 });
 
-/* =====================================
-   LOAD ACCOUNT PROFILE
-===================================== */
+/* ======================================
+   LOAD PROFILE FROM SUPABASE
+====================================== */
 
 async function loadSignedInProfile(user) {
+
   if (!authClient || !user) return;
 
   const { data, error } = await authClient
@@ -1763,8 +1729,10 @@ async function loadSignedInProfile(user) {
 
   if (error) {
     console.error("Profile loading error:", error.message);
+
     signedInUser = user;
     signedInProfile = null;
+
     updateAccountButtons();
     return;
   }
@@ -1785,35 +1753,32 @@ async function loadSignedInProfile(user) {
   }
 }
 
-/* =====================================
-   ACCOUNT BUTTONS
-===================================== */
+/* ======================================
+   ACCOUNT DISPLAY
+====================================== */
 
 function updateAccountButtons() {
-  const label = signedInProfile?.username ||
+
+  const username =
+    signedInProfile?.username ||
     (signedInUser ? "Account" : "Sign In");
 
   document.querySelectorAll("[data-open-auth]").forEach(button => {
     button.textContent = signedInUser
-      ? label
-      : (button.id === "navAuthButton" ? "ACCOUNT" : "SIGN IN / REGISTER");
+      ? username
+      : "SIGN IN / REGISTER";
   });
 }
 
-/* =====================================
-   ACCOUNT PANEL
-===================================== */
-
 function showAccountPanel() {
+
   authForms.hidden = true;
   authAccount.hidden = false;
 
-  const username =
+  document.getElementById("signedInName").textContent =
     signedInProfile?.username ||
     signedInUser?.email ||
     "Player";
-
-  document.getElementById("signedInName").textContent = username;
 
   const role = signedInProfile?.role || "member";
 
@@ -1827,26 +1792,22 @@ function showAccountPanel() {
   document.getElementById("openWebsiteButton").hidden =
     !["owner", "developer"].includes(role);
 
-  document.getElementById("authTitle").textContent = "Your Account.";
-
   setAuthMessage(
-    "You are signed in. Your account is saved in the BedrockPvPMc database.",
+    "You are signed in. Your account profile is saved in the BedrockPvPMc database.",
     "success"
   );
 }
 
-/* =====================================
+/* ======================================
    SIGN IN
-===================================== */
+====================================== */
 
 loginForm.addEventListener("submit", async event => {
+
   event.preventDefault();
 
   if (!authClient) {
-    setAuthMessage(
-      "Supabase is not configured. Add the project URL and Publishable key first.",
-      "error"
-    );
+    setAuthMessage("Supabase is not connected.", "error");
     return;
   }
 
@@ -1855,44 +1816,54 @@ loginForm.addEventListener("submit", async event => {
   submit.disabled = true;
   submit.textContent = "SIGNING IN...";
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail").value.trim();
 
-  const { data, error } = await authClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  const password =
+    document.getElementById("loginPassword").value;
 
-  submit.disabled = false;
-  submit.textContent = "SIGN IN";
+  try {
 
-  if (error) {
+    const { data, error } =
+      await authClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    await loadSignedInProfile(data.user);
+
+    if (!signedInProfile) {
+      throw new Error(
+        "Your profile was not found. Run the Supabase database setup SQL."
+      );
+    }
+
+    showAccountPanel();
+
+  } catch (error) {
+
     setAuthMessage(error.message, "error");
-    return;
+
+  } finally {
+
+    submit.disabled = false;
+    submit.textContent = "SIGN IN";
+
   }
-
-  await loadSignedInProfile(data.user);
-
-  if (!signedInProfile) {
-    setAuthMessage(
-      "Profile not found. Make sure you ran the database setup SQL.",
-      "error"
-    );
-    return;
-  }
-
-  showAccountPanel();
 });
 
-/* =====================================
+/* ======================================
    REGISTER
-===================================== */
+====================================== */
 
 registerForm.addEventListener("submit", async event => {
+
   event.preventDefault();
 
   if (!authClient) {
-    setAuthMessage("Supabase is not configured yet.", "error");
+    setAuthMessage("Supabase is not connected.", "error");
     return;
   }
 
@@ -1907,16 +1878,15 @@ registerForm.addEventListener("submit", async event => {
 
   if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
     setAuthMessage(
-      "Usernames must be 3-16 characters and use letters, numbers, or underscores.",
+      "Username must be 3-16 characters and use letters, numbers, or underscores.",
       "error"
     );
     return;
   }
 
-  // Reserve official privileged usernames.
   if (["kozifr", "dev"].includes(username.toLowerCase())) {
     setAuthMessage(
-      "This username is reserved. Register using a temporary username. Official account names are assigned by the owner.",
+      "This username is reserved. Register using a temporary username. The project owner assigns official accounts.",
       "error"
     );
     return;
@@ -1935,76 +1905,92 @@ registerForm.addEventListener("submit", async event => {
   submit.disabled = true;
   submit.textContent = "CREATING ACCOUNT...";
 
-  const { data, error } = await authClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {username},
-      emailRedirectTo:
-        window.location.origin + window.location.pathname
-    }
-  });
+  try {
 
-  submit.disabled = false;
-  submit.textContent = "CREATE ACCOUNT";
+    const { data, error } = await authClient.auth.signUp({
 
-  if (error) {
-    setAuthMessage(error.message, "error");
-    return;
-  }
+      email,
+      password,
 
-  if (data.session && data.user) {
-    await loadSignedInProfile(data.user);
+      options: {
+        data: { username },
 
-    if (signedInProfile) {
-      showAccountPanel();
+        emailRedirectTo:
+          window.location.origin + window.location.pathname
+      }
+
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+
+      await loadSignedInProfile(data.user);
+
+      if (signedInProfile) {
+        showAccountPanel();
+      } else {
+        setAuthMessage(
+          "Account created. Please sign in again after your profile is ready.",
+          "success"
+        );
+      }
+
     } else {
+
       setAuthMessage(
-        "Account created. Sign in again after the profile is prepared.",
+        "Account created! Check your email for confirmation, then sign in.",
         "success"
       );
-    }
-  } else {
-    setAuthMessage(
-      "Account created! Check your email for the confirmation link, then sign in.",
-      "success"
-    );
 
-    setAuthMode("login");
+      setAuthMode("login");
+    }
+
+  } catch (error) {
+
+    setAuthMessage(error.message, "error");
+
+  } finally {
+
+    submit.disabled = false;
+    submit.textContent = "CREATE ACCOUNT";
+
   }
+
 });
 
-/* =====================================
-   DEVELOPER WEBSITE PREVIEW
-===================================== */
+/* ======================================
+   DEVELOPER / OWNER WEBSITE PREVIEW
+====================================== */
 
 document.getElementById("openWebsiteButton")
   .addEventListener("click", () => {
 
-    if (
-      signedInProfile &&
-      ["owner", "developer"].includes(signedInProfile.role)
-    ) {
+    const role = signedInProfile?.role;
+
+    if (["owner", "developer"].includes(role)) {
       revealWebsite(true);
       closeAuth();
     }
 
   });
 
-/* =====================================
+/* ======================================
    SIGN OUT
-===================================== */
+====================================== */
 
 document.getElementById("logoutButton")
   .addEventListener("click", async () => {
 
     if (authClient) {
+
       const { error } = await authClient.auth.signOut();
 
       if (error) {
         setAuthMessage(error.message, "error");
         return;
       }
+
     }
 
     signedInUser = null;
@@ -2017,13 +2003,13 @@ document.getElementById("logoutButton")
 
     setAuthMode("login");
 
-    // Restore launch countdown before official launch.
     if (Date.now() < LAUNCH_AT.getTime()) {
+
       transitionStarted = false;
 
-      document.body.classList.add("launch-locked");
+      mainWebsite.hidden = true;
       launchGate.hidden = false;
-      launchGate.classList.remove("is-transitioning");
+
       launchTransition.hidden = true;
 
       updateCountdown();
@@ -2038,11 +2024,12 @@ document.getElementById("logoutButton")
     setAuthMessage("You have signed out.", "success");
 });
 
-/* =====================================
-   RESTORE SAVED LOGIN SESSION
-===================================== */
+/* ======================================
+   RESTORE ACCOUNT SESSION
+====================================== */
 
 async function initializeAccounts() {
+
   if (authClient) {
 
     const { data, error } = await authClient.auth.getSession();
@@ -2057,18 +2044,24 @@ async function initializeAccounts() {
       ) {
         return;
       }
+
     }
 
     authClient.auth.onAuthStateChange((event, session) => {
 
       if (event === "SIGNED_OUT" || !session) {
+
         signedInUser = null;
         signedInProfile = null;
+
         updateAccountButtons();
+
       } else if (session.user) {
+
         setTimeout(() => {
           loadSignedInProfile(session.user);
         }, 0);
+
       }
 
     });
@@ -2080,83 +2073,97 @@ async function initializeAccounts() {
   if (!transitionStarted) {
     countdownInterval = setInterval(updateCountdown, 1000);
   }
+
 }
 
-/* =====================================
-   CLIPBOARD / SERVER IP
-===================================== */
+/* ======================================
+   COPY SERVER IP
+====================================== */
 
-async function copyText(value, label) {
+async function copyText(value) {
+
   try {
 
     if (navigator.clipboard && window.isSecureContext) {
+
       await navigator.clipboard.writeText(value);
+
     } else {
+
       const field = document.createElement("textarea");
+
       field.value = value;
       field.style.position = "fixed";
       field.style.opacity = "0";
 
       document.body.appendChild(field);
+
       field.select();
 
       const success = document.execCommand("copy");
+
       field.remove();
 
       if (!success) throw new Error("Copy failed");
+
     }
 
-    showToast(label + " copied!");
+    showToast("Copied: " + value);
 
   } catch (error) {
-    showToast("Please copy " + value + " manually.");
+
+    showToast("Please copy manually: " + value);
+
   }
+
 }
 
 document.querySelectorAll("[data-copy-ip]").forEach(button => {
+
   button.addEventListener("click", () => {
-    copyText(SERVER.ip, "Server IP");
+    copyText(SERVER.ip);
   });
+
 });
 
-document.querySelectorAll("[data-copy-port]").forEach(button => {
-  button.addEventListener("click", () => {
-    copyText(SERVER.port, "Server port");
-  });
-});
+/* ======================================
+   TOAST NOTIFICATIONS
+====================================== */
 
-/* =====================================
-   NOTIFICATION
-===================================== */
-
-let toastTimer;
+let toastTimeout;
 
 function showToast(message) {
+
   const toast = document.getElementById("toast");
 
   toast.textContent = message;
   toast.classList.add("show");
 
-  clearTimeout(toastTimer);
+  clearTimeout(toastTimeout);
 
-  toastTimer = setTimeout(() => {
+  toastTimeout = setTimeout(() => {
     toast.classList.remove("show");
   }, 2300);
+
 }
 
-/* =====================================
-   MOBILE MENU
-===================================== */
+/* ======================================
+   MOBILE NAVIGATION
+====================================== */
 
-const menuToggle = document.getElementById("menuToggle");
+const menuButton = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
+menuButton.addEventListener("click", () => {
 
   const open = navLinks.classList.toggle("open");
 
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.textContent = open ? "×" : "☰";
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
+  menuButton.textContent = open ? "×" : "☰";
 
 });
 
@@ -2166,26 +2173,16 @@ navLinks.querySelectorAll("a").forEach(link => {
 
     navLinks.classList.remove("open");
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "☰";
 
   });
 
 });
 
-/* =====================================
-   COPYRIGHT YEAR
-===================================== */
-
-const year = new Date().getFullYear();
-
-document.querySelectorAll(".copyright-year").forEach(element => {
-  element.textContent = year;
-});
-
-/* =====================================
-   START WEBSITE
-===================================== */
+/* ======================================
+   INITIALIZE WEBSITE
+====================================== */
 
 document.getElementById("serverIpText").textContent = SERVER.ip;
 document.getElementById("detailIp").textContent = SERVER.ip;
@@ -2194,5 +2191,6 @@ document.getElementById("detailPort").textContent = SERVER.port;
 initializeAccounts();
 
 </script>
+
 </body>
 </html>
